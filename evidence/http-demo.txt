@@ -1,0 +1,20 @@
+# command: python scripts/http_demo.py
+# run at 2026-12-03T13:01:41+00:00
+# cwd: C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-3248
+# exit code: 0
+
+GET /api/healthz -> 200（uvicorn 监听 127.0.0.1:18080）
+种子标签 IND-ADV = e6bb7fa3-3f12-4725-9a12-2ccca74dc53c
+PATCH 第 1 次 -> 200 version=2 changed_fields=['name', 'definition', 'aliases']
+PATCH 第 2 次 -> 200 version=3 changed_fields=['name', 'definition', 'aliases']
+PATCH 第 3 次 -> 200 version=4 changed_fields=['name', 'definition', 'aliases']
+GET 当前 -> 200 version=4 name=先进制造与工业服务
+GET ?version=2 -> 200 version=2 name=先进制造（修订） definition=以智能装备、新材料为主 is_current=False
+GET /history -> 200 total=3
+  v3→v4 actor=demo.operator at=2026-12-03T13:01:41.152657+00:00 changed=['name', 'definition', 'aliases'] before.name=先进制造 after.name=先进制造与工业服务
+  v2→v3 actor=demo.operator at=2026-12-03T13:01:41.140480+00:00 changed=['name', 'definition', 'aliases'] before.name=先进制造（修订） after.name=先进制造
+  v1→v2 actor=demo.operator at=2026-12-03T13:01:41.124031+00:00 changed=['name', 'definition', 'aliases'] before.name=先进制造 after.name=先进制造（修订）
+PATCH 带过期 expected_version=1 -> 409 version_conflict
+  详情: {'current_version': 4, 'expected_version': 1}
+POST /revert to_version=2 -> 200 version=5 name=先进制造（修订）
+最终历史 total=4，最新一条 action=revert

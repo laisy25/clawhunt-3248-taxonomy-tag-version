@@ -1,0 +1,13 @@
+# command: python scripts/pg_ddl_preview.py
+# run at 2026-12-03T13:01:34+00:00
+# cwd: C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-3248
+# exit code: 0
+
+OK   UUID 主键类型
+OK   JSONB 别名/前后值
+OK   版本唯一约束
+OK   历史表外键
+OK   历史时间索引
+OK   四张表齐全
+
+已写入 evidence\postgres-ddl.sql（3234 字符，4 张表）

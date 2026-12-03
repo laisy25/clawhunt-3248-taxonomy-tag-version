@@ -1,0 +1,25 @@
+# command: PG_TEST_URL=postgresql+psycopg://postgres@127.0.0.1:15432/taxonomy3248 python scripts/pg_live_check.py
+# run at 2026-12-03T13:01:44+00:00
+# cwd: C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-3248
+# exit code: 0
+
+连接: postgresql+psycopg://postgres@127.0.0.1:15432/taxonomy3248
+server: PostgreSQL 16.9, compiled by Visual C++ build 1943, 64-bit
+database: taxonomy3248
+
+OK   真库建表 4 张  ['audit_log', 'taxonomy_tag', 'taxonomy_tag_history', 'taxonomy_tag_version']
+OK   历史表落库类型  operated_at=timestamp with time zone after_aliases=jsonb
+OK   版本唯一约束  ['uq_tag_version_org_tag_version']
+OK   第 1 次修改 -> v2  changed=['name', 'definition', 'aliases']
+OK   第 2 次修改 -> v3  changed=['name', 'definition', 'aliases']
+OK   第 3 次修改 -> v4  changed=['name', 'definition', 'aliases']
+OK   当前版本 4  name=先进制造与工业服务
+OK   version=2 快照  name=先进制造（修订） definition=以智能装备、新材料为主
+OK   历史 3 条且倒序、带操作人与时间  actors=['qa.tester', 'ops.li', 'qa.tester']
+OK   并发：B 的 NOWAIT 行锁被阻塞  结果=OperationalError 等待=0.053s
+OK   并发：A 的修改提交成功  v=5
+OK   并发：B 拿旧版本写入返回 409  409 version_conflict {'current_version': 5, 'expected_version': 4}
+OK   版本序列连续且与历史行数一致  versions=[1, 2, 3, 4, 5] history=4 current=5
+OK   并发落库结果以 A 的定义为准  definition=A 事务提交的定义
+
+14/14 项通过
